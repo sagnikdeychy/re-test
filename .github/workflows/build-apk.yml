@@ -33,6 +33,36 @@ jobs:
       - name: Generate Gradle wrapper
         run: gradle wrapper --gradle-version 8.4
 
+      - name: Generate missing launcher icons
+        run: |
+          pip install Pillow --quiet
+          for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p app/src/main/res/$dir
+          done
+          python3 - <<'EOF'
+          from PIL import Image, ImageDraw
+
+          sizes = {
+              "mipmap-mdpi":    48,
+              "mipmap-hdpi":    72,
+              "mipmap-xhdpi":   96,
+              "mipmap-xxhdpi":  144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          for folder, size in sizes.items():
+              path = f"app/src/main/res/{folder}"
+              for name in ["ic_launcher", "ic_launcher_round"]:
+                  img = Image.new("RGBA", (size, size), (108, 99, 255, 255))
+                  if name.endswith("_round"):
+                      img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+                      draw = ImageDraw.Draw(img)
+                      draw.ellipse([0, 0, size - 1, size - 1], fill=(108, 99, 255, 255))
+                  img.save(f"{path}/{name}.png")
+
+          print("Icons generated successfully")
+          EOF
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
