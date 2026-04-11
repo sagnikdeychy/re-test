@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LichessMobile" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/lichess_brown</item>
+        <item name="colorPrimaryVariant">@color/lichess_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/lichess_accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:colorBackground">@color/lichess_dark</item>
+        <item name="colorSurface">@color/lichess_card</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="android:windowBackground">@color/lichess_dark</item>
+        <item name="android:statusBarColor">@color/lichess_brown</item>
+        <item name="android:navigationBarColor">@color/lichess_dark</item>
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lichess Mobile</string>
+
+    <!-- AI Levels -->
+    <string-array name="ai_levels">
+        <item>Level 1 (Easiest)</item>
+        <item>Level 2</item>
+        <item>Level 3</item>
+        <item>Level 4</item>
+        <item>Level 5</item>
+        <item>Level 6</item>
+        <item>Level 7</item>
+        <item>Level 8 (Hardest)</item>
+    </string-array>
+
+    <!-- Color Options -->
+    <string-array name="color_options">
+        <item>White ♔</item>
+        <item>Black ♚</item>
+        <item>Random</item>
+    </string-array>
+
+</resources>
